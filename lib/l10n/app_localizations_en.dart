@@ -346,6 +346,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unweightedAverage => 'UNWEIGHTED AVERAGE';
 
   @override
+  String get updateAvailable => 'Update available';
+
+  @override
+  String get updateDismiss => 'Not now';
+
+  @override
+  String updateDownloading(int percent) {
+    return 'Downloading the update, $percent%';
+  }
+
+  @override
+  String get updateFailed => 'The update could not be downloaded';
+
+  @override
+  String get updateNow => 'Update';
+
+  @override
+  String updateVersion(Object version) {
+    return 'Version $version';
+  }
+
+  @override
   String get usernameLabel => 'UTH Username';
 
   @override

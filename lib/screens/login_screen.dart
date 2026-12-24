@@ -7,6 +7,7 @@ import '../l10n/app_localizations.dart';
 import '../services/api_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/buttons.dart';
+import '../widgets/update_banner.dart';
 import 'home_shell.dart';
 import 'menu_screen.dart';
 
@@ -81,6 +82,7 @@ class _LoginScreenState extends State<LoginScreen> {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
+      bottomNavigationBar: const SafeArea(child: UpdateBanner()),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
