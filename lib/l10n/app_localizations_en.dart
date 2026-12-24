@@ -244,6 +244,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'We found no upcoming exam for the courses you registered for and have not passed. Check the official announcement to be sure.';
 
   @override
+  String get openingOfficialDocument => 'Opening the official document...';
+
+  @override
   String get openOfficialAnnouncement => 'Open the official announcement';
 
   @override

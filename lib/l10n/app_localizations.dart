@@ -470,6 +470,12 @@ abstract class AppLocalizations {
   /// **'We found no upcoming exam for the courses you registered for and have not passed. Check the official announcement to be sure.'**
   String get noUpcomingExamsSubtitle;
 
+  /// No description provided for @openingOfficialDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the official document...'**
+  String get openingOfficialDocument;
+
   /// No description provided for @openOfficialAnnouncement.
   ///
   /// In en, this message translates to:

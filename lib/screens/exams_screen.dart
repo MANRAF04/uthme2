@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../l10n/app_localizations.dart';
 import '../models/exam.dart';
 import '../providers/exams_provider.dart';
+import '../services/exam_document_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/exams_card.dart';
 import '../widgets/grouped.dart';
@@ -97,14 +98,48 @@ class ExamsScreen extends ConsumerWidget {
   }
 }
 
-class _Timetable extends StatelessWidget {
+class _Timetable extends ConsumerStatefulWidget {
   final ExamTimetable timetable;
   final List<Exam> exams;
 
   const _Timetable({required this.timetable, required this.exams});
 
   @override
+  ConsumerState<_Timetable> createState() => _TimetableState();
+}
+
+class _TimetableState extends ConsumerState<_Timetable> {
+  /// The exam whose document is loading. One at a time, for the whole list.
+  int? _openingId;
+
+  /// Opens the document, or the official post in the browser when that fails,
+  /// so the student always reaches the official source.
+  Future<void> _openDocument(Exam exam) async {
+    if (_openingId != null) return;
+    setState(() => _openingId = exam.id);
+
+    final documents = ref.read(examDocumentProvider);
+    final post = widget.timetable.url;
+    var opened = false;
+    try {
+      final pdf = await documents.download(exam.sourceUrl, post: post);
+      // The student has left the screen: do not open a viewer over the app.
+      if (!mounted) return;
+      await documents.open(pdf);
+      opened = true;
+    } catch (error) {
+      debugPrint('[Exams] Could not open the document: $error');
+    }
+
+    if (!mounted) return;
+    setState(() => _openingId = null);
+    if (!opened) await _openLink(context, post);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final timetable = widget.timetable;
+    final exams = widget.exams;
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
     final titles = {for (final exam in exams) exam.id: exam.title};
@@ -137,6 +172,8 @@ class _Timetable extends StatelessWidget {
                     clashTitles: [
                       for (final id in exam.clashesWith) ?titles[id],
                     ],
+                    opening: exam.id == _openingId,
+                    onOpenDocument: () => _openDocument(exam),
                   ),
               ],
             ),
@@ -165,8 +202,15 @@ class _Timetable extends StatelessWidget {
 class _ExamRow extends StatelessWidget {
   final Exam exam;
   final List<String> clashTitles;
+  final bool opening;
+  final VoidCallback onOpenDocument;
 
-  const _ExamRow({required this.exam, required this.clashTitles});
+  const _ExamRow({
+    required this.exam,
+    required this.clashTitles,
+    required this.opening,
+    required this.onOpenDocument,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -204,15 +248,27 @@ class _ExamRow extends StatelessWidget {
             child: Pressable(
               pressedScale: 1,
               pressedOpacity: 0.4,
-              onTap: () => _openLink(context, exam.sourceUrl),
+              onTap: opening ? null : onOpenDocument,
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 10),
-                child: Text(
-                  l10n.openOfficialDocument,
-                  style: AppText.footnote.copyWith(
-                    color: p.accent,
-                    fontWeight: FontWeight.w600,
-                  ),
+                child: Row(
+                  children: [
+                    if (opening) ...[
+                      const CupertinoActivityIndicator(radius: 7),
+                      const SizedBox(width: 8),
+                    ],
+                    Flexible(
+                      child: Text(
+                        opening
+                            ? l10n.openingOfficialDocument
+                            : l10n.openOfficialDocument,
+                        style: AppText.footnote.copyWith(
+                          color: opening ? p.secondaryLabel : p.accent,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
