@@ -242,6 +242,12 @@ abstract class AppLocalizations {
   /// **'Please confirm: the title is not an exact match'**
   String get examPleaseConfirm;
 
+  /// No description provided for @examPleaseConfirmDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm: the printed date or time may be wrong'**
+  String get examPleaseConfirmDate;
+
   /// No description provided for @examPrintedAs.
   ///
   /// In en, this message translates to:

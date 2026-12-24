@@ -98,6 +98,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Please confirm: the title is not an exact match';
 
   @override
+  String get examPleaseConfirmDate =>
+      'Please confirm: the printed date or time may be wrong';
+
+  @override
   String examPrintedAs(Object title) {
     return 'Printed in the timetable as: $title';
   }

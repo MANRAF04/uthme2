@@ -99,6 +99,10 @@ class AppLocalizationsEl extends AppLocalizations {
       'Παρακαλούμε επιβεβαιώστε: ο τίτλος δεν ταιριάζει ακριβώς';
 
   @override
+  String get examPleaseConfirmDate =>
+      'Παρακαλούμε επιβεβαιώστε: η ημερομηνία ή η ώρα που αναγράφεται μπορεί να είναι λάθος';
+
+  @override
   String examPrintedAs(Object title) {
     return 'Στο πρόγραμμα αναγράφεται ως: $title';
   }

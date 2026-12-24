@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,6 +24,7 @@ Map<String, dynamic> _examJson({
   String startsAt = '2099-01-18T09:00:00+02:00',
   String? endsAt = '2099-01-18T11:00:00+02:00',
   bool needsConfirmation = false,
+  bool doubtfulDate = false,
   List<int> clashesWith = const [],
 }) => {
   'id': id,
@@ -34,6 +36,7 @@ Map<String, dynamic> _examJson({
   'room': null,
   'note': null,
   'needs_confirmation': needsConfirmation,
+  'doubtful_date': doubtfulDate,
   'clashes_with': clashesWith,
   'source_url': 'https://example.org/exams.pdf',
 };
@@ -135,6 +138,42 @@ void main() {
     expect(Exam.fromJson(json).needsConfirmation, isTrue);
   });
 
+  test('a doubtful date always needs confirmation, a missing one is false', () {
+    final doubtful = Exam.fromJson(_examJson(doubtfulDate: true));
+    expect(doubtful.doubtfulDate, isTrue);
+    expect(doubtful.needsConfirmation, isTrue);
+
+    final json = _examJson()..remove('doubtful_date');
+    expect(Exam.fromJson(json).doubtfulDate, isFalse);
+  });
+
+  test('reads a real server response', () {
+    final json =
+        jsonDecode(File('test/fixtures/exams_real.json').readAsStringSync())
+            as Map<String, dynamic>;
+    final schedule = ExamSchedule.fromJson(json);
+
+    expect({'status': 'success', ...schedule.toJson()}, json);
+    expect(schedule.timetable!.read, isTrue);
+    expect(
+      schedule.timetable!.checkedAt.wallClock,
+      DateTime.utc(2026, 12, 24, 17, 13, 32),
+    );
+    expect(schedule.upcoming(DateTime.utc(2026, 12, 24)), hasLength(5));
+    expect(countClashes(schedule.exams), 1);
+
+    final matlab = schedule.exams.first;
+    expect(matlab.startsAt.wallClock, DateTime.utc(2027, 2, 3, 13));
+    expect(
+      [for (final exam in schedule.exams) exam.doubtfulDate],
+      [true, false, false, true, false],
+    );
+    expect(
+      [for (final exam in schedule.exams) exam.needsConfirmation],
+      [true, false, false, true, true],
+    );
+  });
+
   test('upcoming leaves out exams that ended', () {
     final schedule = ExamSchedule.fromJson(
       _scheduleJson([_examJson(id: 1), _examJson(id: 2, endsAt: null)]),
@@ -214,6 +253,29 @@ void main() {
       scrollable: find.byType(Scrollable).last,
     );
     expect(find.textContaining('24 Dec, 07:00'), findsOneWidget);
+  }, variant: linux);
+
+  testWidgets('a doubtful date never blames the title', (tester) async {
+    await _pumpGrades(
+      tester,
+      _server(
+        exams: _scheduleJson([
+          _examJson(needsConfirmation: true, doubtfulDate: true),
+        ]),
+      ),
+    );
+    final dateText = find.textContaining('date or time may be wrong');
+    final titleText = find.textContaining('not an exact match');
+
+    expect(dateText, findsOneWidget);
+    expect(titleText, findsNothing);
+
+    await tester.tap(find.text('GIS'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ExamsScreen), findsOneWidget);
+    expect(dateText, findsOneWidget);
+    expect(titleText, findsNothing);
   }, variant: linux);
 
   testWidgets('an unreadable timetable says so and keeps the link', (

@@ -32,8 +32,10 @@ class Exam {
   final String? room;
   final String? note;
 
-  /// The timetable title is not an exact match for the course.
+  /// The student has to check this exam: its date when [doubtfulDate] is true,
+  /// otherwise its title, which is not an exact match for the course.
   final bool needsConfirmation;
+  final bool doubtfulDate;
   final List<int> clashesWith;
   final String sourceUrl;
 
@@ -47,6 +49,7 @@ class Exam {
     required this.room,
     required this.note,
     required this.needsConfirmation,
+    required this.doubtfulDate,
     required this.clashesWith,
     required this.sourceUrl,
   });
@@ -61,6 +64,7 @@ class Exam {
 
   factory Exam.fromJson(Map<String, dynamic> json) {
     final endsAt = json['ends_at'] as String?;
+    final doubtfulDate = json['doubtful_date'] == true;
     return Exam(
       id: json['id'] as int,
       courseCode: json['course_code'] as String,
@@ -71,7 +75,8 @@ class Exam {
       room: json['room'] as String?,
       note: json['note'] as String?,
       // Anything but an explicit false is shown as "please confirm".
-      needsConfirmation: json['needs_confirmation'] != false,
+      needsConfirmation: doubtfulDate || json['needs_confirmation'] != false,
+      doubtfulDate: doubtfulDate,
       clashesWith: (json['clashes_with'] as List<dynamic>).cast<int>(),
       sourceUrl: json['source_url'] as String,
     );
@@ -87,6 +92,7 @@ class Exam {
     'room': room,
     'note': note,
     'needs_confirmation': needsConfirmation,
+    'doubtful_date': doubtfulDate,
     'clashes_with': clashesWith,
     'source_url': sourceUrl,
   };

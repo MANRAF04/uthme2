@@ -52,6 +52,7 @@
     }
   },
   "examPleaseConfirm": "Please confirm: the title is not an exact match",
+  "examPleaseConfirmDate": "Please confirm: the printed date or time may be wrong",
   "examPrintedAs": "Printed in the timetable as: {title}",
   "@examPrintedAs": {
     "placeholders": {

@@ -24,6 +24,7 @@
   "examClashCount": "{count, plural, one{{count} σύγκρουση ανάμεσα στις εξετάσεις σας} other{{count} συγκρούσεις ανάμεσα στις εξετάσεις σας}}",
   "examClashesWith": "Συμπίπτει με: {title}",
   "examPleaseConfirm": "Παρακαλούμε επιβεβαιώστε: ο τίτλος δεν ταιριάζει ακριβώς",
+  "examPleaseConfirmDate": "Παρακαλούμε επιβεβαιώστε: η ημερομηνία ή η ώρα που αναγράφεται μπορεί να είναι λάθος",
   "examPrintedAs": "Στο πρόγραμμα αναγράφεται ως: {title}",
   "examRoom": "Αίθουσα: {room}",
   "examsChecked": "Τελευταίος έλεγχος προγράμματος {timestamp}",

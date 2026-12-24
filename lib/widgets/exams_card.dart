@@ -81,7 +81,7 @@ class ExamsCard extends ConsumerWidget {
                         ),
                         if (next.needsConfirmation)
                           ExamFlag(
-                            text: l10n.examPleaseConfirm,
+                            text: examConfirmText(next, l10n),
                             color: p.warning,
                           ),
                       ],
@@ -114,6 +114,10 @@ class ExamsCard extends ConsumerWidget {
     );
   }
 }
+
+/// What the student has to check on an exam that needs confirmation.
+String examConfirmText(Exam exam, AppLocalizations l10n) =>
+    exam.doubtfulDate ? l10n.examPleaseConfirmDate : l10n.examPleaseConfirm;
 
 /// Day and hours of an exam, in Athens time.
 String examWhen(Exam exam, String locale) {

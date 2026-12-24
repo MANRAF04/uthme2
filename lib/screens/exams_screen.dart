@@ -192,7 +192,7 @@ class _ExamRow extends StatelessWidget {
           Text(exam.title, style: AppText.callout.copyWith(color: p.label)),
           if (room != null) Text(l10n.examRoom(room), style: secondary),
           if (exam.needsConfirmation) ...[
-            ExamFlag(text: l10n.examPleaseConfirm, color: p.warning),
+            ExamFlag(text: examConfirmText(exam, l10n), color: p.warning),
             const SizedBox(height: 2),
             Text(l10n.examPrintedAs(exam.printedTitle), style: secondary),
           ],
