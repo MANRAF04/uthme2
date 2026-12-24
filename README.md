@@ -69,6 +69,7 @@ https://manraf.duckdns.org:4242/api
 | `/restaurants` | GET | Lists university restaurants |
 | `/restaurants/{id}/menu` | GET | Menu for a `start` to `end` date range |
 | `/user/preference` | POST | Saves the preferred restaurant for a user |
+| `/exams` | POST | Upcoming exams of the user's open courses, with the official timetable link |
 
 Grade fetching can be asynchronous. When `/get-grades` returns a `taskId`, the client long polls `/task-status/{taskId}` every 2.5 seconds and gives up after 2 minutes.
 

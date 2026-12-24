@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+import '../models/exam.dart';
 import '../models/grade.dart';
 import '../models/restaurant.dart';
 import '../models/restaurant_menu.dart';
@@ -30,6 +31,7 @@ class CacheService {
   static const _storage = FlutterSecureStorage();
 
   static const _gradesPrefix = 'grades_cache_';
+  static const _examsPrefix = 'exams_cache_';
   static const _restaurantsKey = 'restaurants_cache';
   static const _menuKey = 'menu_cache';
   static const _fetchedAtField = 'fetched_at';
@@ -71,6 +73,19 @@ class CacheService {
 
   static Future<void> clearGrades(String username) =>
       _delete(_gradesKey(username));
+
+  static Future<Cached<ExamSchedule>?> readExams(String username) async {
+    final json = await _readJson('$_examsPrefix$username');
+    if (json == null) return null;
+
+    return Cached(ExamSchedule.fromJson(json), _readFetchedAt(json));
+  }
+
+  static Future<void> writeExams(String username, ExamSchedule schedule) =>
+      _writeJson('$_examsPrefix$username', schedule.toJson());
+
+  static Future<void> clearExams(String username) =>
+      _delete('$_examsPrefix$username');
 
   static Future<Cached<List<UniversityRestaurant>>?> readRestaurants() async {
     final json = await _readJson(_restaurantsKey);

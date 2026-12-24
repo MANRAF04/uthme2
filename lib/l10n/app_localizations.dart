@@ -158,6 +158,12 @@ abstract class AppLocalizations {
   /// **'Copied'**
   String get copied;
 
+  /// No description provided for @couldNotLoadExams.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your exams'**
+  String get couldNotLoadExams;
+
   /// No description provided for @couldNotLoadMenu.
   ///
   /// In en, this message translates to:
@@ -169,6 +175,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load restaurants: {error}'**
   String couldNotLoadRestaurants(Object error);
+
+  /// No description provided for @couldNotOpenLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the link'**
+  String get couldNotOpenLink;
 
   /// No description provided for @couldNotReachPortal.
   ///
@@ -211,6 +223,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please enter both username and password.'**
   String get enterBothCredentials;
+
+  /// No description provided for @examClashCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} clash between your exams} other{{count} clashes between your exams}}'**
+  String examClashCount(int count);
+
+  /// No description provided for @examClashesWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Clashes with {title}'**
+  String examClashesWith(Object title);
+
+  /// No description provided for @examPleaseConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm: the title is not an exact match'**
+  String get examPleaseConfirm;
+
+  /// No description provided for @examPrintedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Printed in the timetable as: {title}'**
+  String examPrintedAs(Object title);
+
+  /// No description provided for @examRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Room: {room}'**
+  String examRoom(Object room);
+
+  /// No description provided for @examsChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Timetable last checked {timestamp}'**
+  String examsChecked(Object timestamp);
+
+  /// No description provided for @examsFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Only courses you registered for and have not passed are listed. Times are in Athens time. Always check the official announcement.'**
+  String get examsFooter;
+
+  /// No description provided for @examsNotReadable.
+  ///
+  /// In en, this message translates to:
+  /// **'An exam timetable is published'**
+  String get examsNotReadable;
+
+  /// No description provided for @examsNotReadableSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not read it automatically. Open the official announcement to find your exams.'**
+  String get examsNotReadableSubtitle;
 
   /// No description provided for @fetchingGrades.
   ///
@@ -296,17 +362,41 @@ abstract class AppLocalizations {
   /// **'Main courses of your preferred restaurant, 2 hours before lunch and dinner.'**
   String get menuNotificationsSubtitle;
 
+  /// No description provided for @myExams.
+  ///
+  /// In en, this message translates to:
+  /// **'My Exams'**
+  String get myExams;
+
   /// No description provided for @myGrades.
   ///
   /// In en, this message translates to:
   /// **'My Grades'**
   String get myGrades;
 
+  /// No description provided for @nextExam.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Next exam, today} =1{Next exam, tomorrow} other{Next exam, in {days} days}}'**
+  String nextExam(int days);
+
   /// No description provided for @noDiningCard.
   ///
   /// In en, this message translates to:
   /// **'No dining card'**
   String get noDiningCard;
+
+  /// No description provided for @noExamTimetable.
+  ///
+  /// In en, this message translates to:
+  /// **'No exam timetable yet'**
+  String get noExamTimetable;
+
+  /// No description provided for @noExamTimetableSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your department has not published one yet, or we do not follow your department.'**
+  String get noExamTimetableSubtitle;
 
   /// No description provided for @noGradesYet.
   ///
@@ -361,6 +451,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not update notifications: {error}'**
   String notificationsSyncFailed(Object error);
+
+  /// No description provided for @noUpcomingExams.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming exams found'**
+  String get noUpcomingExams;
+
+  /// No description provided for @noUpcomingExamsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We found no upcoming exam for the courses you registered for and have not passed. Check the official announcement to be sure.'**
+  String get noUpcomingExamsSubtitle;
+
+  /// No description provided for @openOfficialAnnouncement.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the official announcement'**
+  String get openOfficialAnnouncement;
+
+  /// No description provided for @openOfficialDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the official document'**
+  String get openOfficialDocument;
 
   /// No description provided for @orSeparator.
   ///
@@ -445,6 +559,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get settings;
+
+  /// No description provided for @showingSavedExams.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing saved exams'**
+  String get showingSavedExams;
 
   /// No description provided for @showingSavedGrades.
   ///

@@ -39,6 +39,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get copied => 'Αντιγράφηκε';
 
   @override
+  String get couldNotLoadExams => 'Δεν ήταν δυνατή η φόρτωση των εξετάσεών σας';
+
+  @override
   String couldNotLoadMenu(Object error) {
     return 'Δεν ήταν δυνατή η φόρτωση του μενού: $error';
   }
@@ -47,6 +50,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String couldNotLoadRestaurants(Object error) {
     return 'Δεν ήταν δυνατή η φόρτωση των εστιατορίων: $error';
   }
+
+  @override
+  String get couldNotOpenLink => 'Δεν ήταν δυνατό το άνοιγμα του συνδέσμου';
 
   @override
   String get couldNotReachPortal =>
@@ -71,6 +77,52 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get enterBothCredentials => 'Συμπληρώστε όνομα χρήστη και κωδικό.';
+
+  @override
+  String examClashCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count συγκρούσεις ανάμεσα στις εξετάσεις σας',
+      one: '$count σύγκρουση ανάμεσα στις εξετάσεις σας',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String examClashesWith(Object title) {
+    return 'Συμπίπτει με: $title';
+  }
+
+  @override
+  String get examPleaseConfirm =>
+      'Παρακαλούμε επιβεβαιώστε: ο τίτλος δεν ταιριάζει ακριβώς';
+
+  @override
+  String examPrintedAs(Object title) {
+    return 'Στο πρόγραμμα αναγράφεται ως: $title';
+  }
+
+  @override
+  String examRoom(Object room) {
+    return 'Αίθουσα: $room';
+  }
+
+  @override
+  String examsChecked(Object timestamp) {
+    return 'Τελευταίος έλεγχος προγράμματος $timestamp';
+  }
+
+  @override
+  String get examsFooter =>
+      'Εμφανίζονται μόνο μαθήματα που έχετε δηλώσει και δεν έχετε περάσει. Οι ώρες είναι σε ώρα Αθήνας. Ελέγχετε πάντα την επίσημη ανακοίνωση.';
+
+  @override
+  String get examsNotReadable => 'Έχει δημοσιευτεί πρόγραμμα εξετάσεων';
+
+  @override
+  String get examsNotReadableSubtitle =>
+      'Δεν ήταν δυνατή η αυτόματη ανάγνωσή του. Ανοίξτε την επίσημη ανακοίνωση για να βρείτε τις εξετάσεις σας.';
 
   @override
   String get fetchingGrades => 'Λήψη των τελευταίων βαθμών σας...';
@@ -122,10 +174,32 @@ class AppLocalizationsEl extends AppLocalizations {
       'Τα κυρίως πιάτα του εστιατορίου σου, 2 ώρες πριν από το μεσημεριανό και το βραδινό.';
 
   @override
+  String get myExams => 'Οι εξετάσεις μου';
+
+  @override
   String get myGrades => 'Οι βαθμοί μου';
 
   @override
+  String nextExam(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Επόμενη εξέταση, σε $days ημέρες',
+      one: 'Επόμενη εξέταση, αύριο',
+      zero: 'Επόμενη εξέταση, σήμερα',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get noDiningCard => 'Δεν υπάρχει κάρτα σίτισης';
+
+  @override
+  String get noExamTimetable => 'Δεν υπάρχει ακόμη πρόγραμμα εξετάσεων';
+
+  @override
+  String get noExamTimetableSubtitle =>
+      'Το τμήμα σας δεν έχει δημοσιεύσει ακόμη πρόγραμμα ή δεν παρακολουθούμε το τμήμα σας.';
 
   @override
   String get noGradesYet => 'Δεν υπάρχουν βαθμοί ακόμη';
@@ -159,6 +233,19 @@ class AppLocalizationsEl extends AppLocalizations {
   String notificationsSyncFailed(Object error) {
     return 'Δεν ήταν δυνατή η ενημέρωση των ειδοποιήσεων: $error';
   }
+
+  @override
+  String get noUpcomingExams => 'Δεν βρέθηκαν επερχόμενες εξετάσεις';
+
+  @override
+  String get noUpcomingExamsSubtitle =>
+      'Δεν βρήκαμε επερχόμενη εξέταση για τα μαθήματα που έχετε δηλώσει και δεν έχετε περάσει. Ελέγξτε την επίσημη ανακοίνωση για να είστε σίγουροι.';
+
+  @override
+  String get openOfficialAnnouncement => 'Άνοιγμα της επίσημης ανακοίνωσης';
+
+  @override
+  String get openOfficialDocument => 'Άνοιγμα του επίσημου εγγράφου';
 
   @override
   String get orSeparator => 'ή';
@@ -206,6 +293,9 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get settings => 'Ρυθμίσεις';
+
+  @override
+  String get showingSavedExams => 'Εμφανίζονται αποθηκευμένες εξετάσεις';
 
   @override
   String get showingSavedGrades => 'Εμφανίζονται αποθηκευμένοι βαθμοί';
