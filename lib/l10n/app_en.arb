@@ -127,6 +127,7 @@
   },
   "noUpcomingExams": "No upcoming exams found",
   "noUpcomingExamsSubtitle": "We found no upcoming exam for the courses you registered for and have not passed. Check the official announcement to be sure.",
+  "openingOfficialDocument": "Opening the official document...",
   "openOfficialAnnouncement": "Open the official announcement",
   "openOfficialDocument": "Open the official document",
   "orSeparator": "or",

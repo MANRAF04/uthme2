@@ -246,6 +246,9 @@ class AppLocalizationsEl extends AppLocalizations {
       'Δεν βρήκαμε επερχόμενη εξέταση για τα μαθήματα που έχετε δηλώσει και δεν έχετε περάσει. Ελέγξτε την επίσημη ανακοίνωση για να είστε σίγουροι.';
 
   @override
+  String get openingOfficialDocument => 'Άνοιγμα του επίσημου εγγράφου...';
+
+  @override
   String get openOfficialAnnouncement => 'Άνοιγμα της επίσημης ανακοίνωσης';
 
   @override

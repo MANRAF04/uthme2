@@ -62,6 +62,7 @@
   "notificationsSyncFailed": "Δεν ήταν δυνατή η ενημέρωση των ειδοποιήσεων: {error}",
   "noUpcomingExams": "Δεν βρέθηκαν επερχόμενες εξετάσεις",
   "noUpcomingExamsSubtitle": "Δεν βρήκαμε επερχόμενη εξέταση για τα μαθήματα που έχετε δηλώσει και δεν έχετε περάσει. Ελέγξτε την επίσημη ανακοίνωση για να είστε σίγουροι.",
+  "openingOfficialDocument": "Άνοιγμα του επίσημου εγγράφου...",
   "openOfficialAnnouncement": "Άνοιγμα της επίσημης ανακοίνωσης",
   "openOfficialDocument": "Άνοιγμα του επίσημου εγγράφου",
   "orSeparator": "ή",
