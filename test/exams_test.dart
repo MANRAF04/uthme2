@@ -159,7 +159,7 @@ void main() {
       schedule.timetable!.checkedAt.wallClock,
       DateTime.utc(2026, 12, 24, 17, 13, 32),
     );
-    expect(schedule.upcoming(DateTime.utc(2026, 12, 24)), hasLength(5));
+    expect(schedule.listed(DateTime.utc(2026, 12, 24)), hasLength(5));
     expect(countClashes(schedule.exams), 1);
 
     final matlab = schedule.exams.first;
@@ -174,13 +174,13 @@ void main() {
     );
   });
 
-  test('upcoming leaves out exams that ended', () {
+  test('the list leaves out exams that ended', () {
     final schedule = ExamSchedule.fromJson(
       _scheduleJson([_examJson(id: 1), _examJson(id: 2, endsAt: null)]),
     );
 
     List<int> idsAt(DateTime now) =>
-        schedule.upcoming(now).map((exam) => exam.id).toList();
+        schedule.listed(now).map((exam) => exam.id).toList();
     expect(idsAt(DateTime.utc(2099, 1, 18, 8)), [1, 2]);
     expect(idsAt(DateTime.utc(2099, 1, 18, 9)), [2]);
     expect(idsAt(DateTime.utc(2099, 1, 18, 10)), isEmpty);
@@ -276,6 +276,47 @@ void main() {
     expect(find.byType(ExamsScreen), findsOneWidget);
     expect(dateText, findsOneWidget);
     expect(titleText, findsNothing);
+  }, variant: linux);
+
+  final pastDoubtful = _examJson(
+    id: 9,
+    title: 'Matlab',
+    startsAt: '2020-02-03T13:00:00+02:00',
+    endsAt: '2020-02-03T15:00:00+02:00',
+    needsConfirmation: true,
+    doubtfulDate: true,
+  );
+
+  testWidgets('a passed doubtful date is listed but is not the next exam', (
+    tester,
+  ) async {
+    await _pumpGrades(
+      tester,
+      _server(exams: _scheduleJson([pastDoubtful, _examJson()])),
+    );
+
+    expect(find.textContaining('Next exam'), findsOneWidget);
+    expect(find.text('GIS'), findsOneWidget);
+    expect(find.text('Matlab'), findsNothing);
+
+    await tester.tap(find.text('GIS'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Matlab'), findsOneWidget);
+    expect(find.text('GIS'), findsOneWidget);
+    expect(find.textContaining('date or time may be wrong'), findsOneWidget);
+  }, variant: linux);
+
+  testWidgets('only a passed doubtful date left shows no day count', (
+    tester,
+  ) async {
+    await _pumpGrades(tester, _server(exams: _scheduleJson([pastDoubtful])));
+
+    expect(find.text('My Exams'), findsOneWidget);
+    expect(find.text('Matlab'), findsOneWidget);
+    expect(find.textContaining('date or time may be wrong'), findsOneWidget);
+    expect(find.textContaining('Next exam'), findsNothing);
+    expect(find.textContaining('days'), findsNothing);
   }, variant: linux);
 
   testWidgets('an unreadable timetable says so and keeps the link', (

@@ -25,8 +25,10 @@ class ExamsCard extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
     final now = DateTime.now();
-    final exams = snapshot.schedule.upcoming(now);
-    final next = exams.firstOrNull;
+    final exams = snapshot.schedule.listed(now);
+    final next = exams.where((exam) => !exam.isOver(now)).firstOrNull;
+    // Without a next exam, a doubtful one whose printed date has passed.
+    final shown = next ?? exams.firstOrNull;
     final clashes = countClashes(exams);
     final checked = l10n.examsChecked(
       DateFormat('d MMM, HH:mm', locale).format(timetable.checkedAt.wallClock),
@@ -63,7 +65,7 @@ class ExamsCard extends ConsumerWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        next?.title ??
+                        shown?.title ??
                             (timetable.read
                                 ? l10n.noUpcomingExams
                                 : l10n.examsNotReadable),
@@ -71,17 +73,17 @@ class ExamsCard extends ConsumerWidget {
                         overflow: TextOverflow.ellipsis,
                         style: AppText.headline.copyWith(color: p.label),
                       ),
-                      if (next != null) ...[
+                      if (shown != null) ...[
                         const SizedBox(height: 2),
                         Text(
-                          examWhen(next, locale),
+                          examWhen(shown, locale),
                           style: figures(
                             AppText.subheadline,
                           ).copyWith(color: p.label),
                         ),
-                        if (next.needsConfirmation)
+                        if (shown.needsConfirmation)
                           ExamFlag(
-                            text: examConfirmText(next, l10n),
+                            text: examConfirmText(shown, l10n),
                             color: p.warning,
                           ),
                       ],

@@ -137,8 +137,10 @@ class ExamSchedule {
   const ExamSchedule({required this.timetable, required this.exams});
 
   /// The server leaves out exams that ended, a saved copy can still hold them.
-  List<Exam> upcoming(DateTime now) =>
-      exams.where((exam) => !exam.isOver(now)).toList();
+  /// An exam with a doubtful date stays: the real one may still be ahead, and
+  /// the server drops it when the exam period is over.
+  List<Exam> listed(DateTime now) =>
+      exams.where((exam) => exam.doubtfulDate || !exam.isOver(now)).toList();
 
   factory ExamSchedule.fromJson(Map<String, dynamic> json) {
     final timetable = json['timetable'] as Map<String, dynamic>?;

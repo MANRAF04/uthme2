@@ -84,7 +84,7 @@ class ExamsScreen extends ConsumerWidget {
               SliverToBoxAdapter(
                 child: _Timetable(
                   timetable: timetable,
-                  exams: snapshot.schedule.upcoming(DateTime.now()),
+                  exams: snapshot.schedule.listed(DateTime.now()),
                 ),
               ),
           ],
