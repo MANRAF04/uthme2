@@ -43,7 +43,12 @@ class _LoginScreenState extends State<LoginScreen> {
     });
 
     try {
-      await _apiService.fetchGrades(username, password, forceRefresh: false);
+      try {
+        await _apiService.fetchGrades(username, password, forceRefresh: false);
+      } on TaskCompletedException {
+        // First login: the portal accepted the credentials and the grades are
+        // saved on the server, where the grades screen reads them.
+      }
 
       await _storage.write(key: 'username', value: username);
       await _storage.write(key: 'password', value: password);
