@@ -86,6 +86,8 @@ class ExamsCard extends ConsumerWidget {
                             text: examConfirmText(shown, l10n),
                             color: p.warning,
                           ),
+                        if (shown.note case final note?)
+                          ExamFlag(text: note, color: p.warning),
                       ],
                       if (clashes > 0)
                         ExamFlag(

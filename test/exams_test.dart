@@ -17,6 +17,7 @@ import 'package:uthme2/screens/exams_screen.dart';
 import 'package:uthme2/screens/grades_screen.dart';
 import 'package:uthme2/services/cache_service.dart';
 import 'package:uthme2/theme/app_theme.dart';
+import 'package:uthme2/widgets/exams_card.dart';
 
 Map<String, dynamic> _examJson({
   int id = 1,
@@ -317,6 +318,23 @@ void main() {
     expect(find.textContaining('date or time may be wrong'), findsOneWidget);
     expect(find.textContaining('Next exam'), findsNothing);
     expect(find.textContaining('days'), findsNothing);
+  }, variant: linux);
+
+  testWidgets('the card shows the condition of the next exam only', (
+    tester,
+  ) async {
+    await _pumpGrades(
+      tester,
+      _server(
+        exams: _scheduleJson([
+          _examJson()..['note'] = 'Final year only',
+          _examJson(id: 2, title: 'Farming')..['note'] = 'Second condition',
+        ]),
+      ),
+    );
+
+    expect(find.widgetWithText(ExamFlag, 'Final year only'), findsOneWidget);
+    expect(find.text('Second condition'), findsNothing);
   }, variant: linux);
 
   testWidgets('an unreadable timetable says so and keeps the link', (
