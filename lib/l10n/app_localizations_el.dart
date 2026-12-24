@@ -349,6 +349,28 @@ class AppLocalizationsEl extends AppLocalizations {
   String get unweightedAverage => 'ΜΗ ΣΤΑΘΜΙΣΜΕΝΟΣ ΜΕΣΟΣ ΟΡΟΣ';
 
   @override
+  String get updateAvailable => 'Διαθέσιμη ενημέρωση';
+
+  @override
+  String get updateDismiss => 'Όχι τώρα';
+
+  @override
+  String updateDownloading(int percent) {
+    return 'Λήψη της ενημέρωσης, $percent%';
+  }
+
+  @override
+  String get updateFailed => 'Δεν ήταν δυνατή η λήψη της ενημέρωσης';
+
+  @override
+  String get updateNow => 'Ενημέρωση';
+
+  @override
+  String updateVersion(Object version) {
+    return 'Έκδοση $version';
+  }
+
+  @override
   String get usernameLabel => 'Όνομα χρήστη UTH';
 
   @override

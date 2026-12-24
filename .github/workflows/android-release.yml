@@ -94,6 +94,7 @@ jobs:
         run: |
           flutter build apk --release \
             --build-name="$VERSION" \
+            --dart-define=APP_VERSION="$VERSION" \
             --build-number="${{ github.run_number }}"
 
       - name: Rename APK

@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import '../l10n/app_localizations.dart';
 import '../services/push_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/update_banner.dart';
 import 'grades_screen.dart';
 import 'menu_screen.dart';
 import 'settings_screen.dart';
@@ -73,27 +74,33 @@ class _HomeShellState extends State<HomeShell> {
             TickerMode(enabled: tab == _tab, child: _screen(tab)),
         ],
       ),
-      bottomNavigationBar: _TabBar(
-        selected: _tab,
-        onSelect: (tab) {
-          HapticFeedback.selectionClick();
-          _select(tab);
-        },
-        items: [
-          _TabItem(
-            label: l10n.tabGrades,
-            icon: CupertinoIcons.chart_bar_square,
-            selectedIcon: CupertinoIcons.chart_bar_square_fill,
-          ),
-          _TabItem(
-            label: l10n.tabMenu,
-            icon: Icons.restaurant_outlined,
-            selectedIcon: Icons.restaurant,
-          ),
-          _TabItem(
-            label: l10n.settings,
-            icon: CupertinoIcons.gear_alt,
-            selectedIcon: CupertinoIcons.gear_alt_fill,
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const UpdateBanner(),
+          _TabBar(
+            selected: _tab,
+            onSelect: (tab) {
+              HapticFeedback.selectionClick();
+              _select(tab);
+            },
+            items: [
+              _TabItem(
+                label: l10n.tabGrades,
+                icon: CupertinoIcons.chart_bar_square,
+                selectedIcon: CupertinoIcons.chart_bar_square_fill,
+              ),
+              _TabItem(
+                label: l10n.tabMenu,
+                icon: Icons.restaurant_outlined,
+                selectedIcon: Icons.restaurant,
+              ),
+              _TabItem(
+                label: l10n.settings,
+                icon: CupertinoIcons.gear_alt,
+                selectedIcon: CupertinoIcons.gear_alt_fill,
+              ),
+            ],
           ),
         ],
       ),

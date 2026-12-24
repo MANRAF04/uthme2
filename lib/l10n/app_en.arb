@@ -176,6 +176,24 @@
   "tryAgain": "Try Again",
   "universityMenus": "University Menus",
   "unweightedAverage": "UNWEIGHTED AVERAGE",
+  "updateAvailable": "Update available",
+  "updateDismiss": "Not now",
+  "updateDownloading": "Downloading the update, {percent}%",
+  "@updateDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "updateFailed": "The update could not be downloaded",
+  "updateNow": "Update",
+  "updateVersion": "Version {version}",
+  "@updateVersion": {
+    "placeholders": {
+      "version": {}
+    }
+  },
   "usernameLabel": "UTH Username",
   "weightedAverage": "WEIGHTED AVERAGE",
   "yesterday": "Yesterday"

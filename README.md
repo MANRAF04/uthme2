@@ -9,6 +9,7 @@ Unofficial companion app for University of Thessaly (UTH) students. It tracks gr
 - **Restaurant menus**: pick a university restaurant and browse its menu by date, split into breakfast, lunch and dinner with serving hours
 - **Menus without an account**: the menu section is reachable straight from the login screen
 - **Android home screen widget**: grade stats on the home screen with tap to refresh
+- **In-app updates (Android)**: offers a newer GitHub release at app start, downloads it and opens the installer
 - **Bilingual**: English and Greek, following the system language or an explicit choice
 - **Persistent login**: credentials stored encrypted on device, so the app opens straight to the grades screen
 
@@ -134,6 +135,8 @@ Lints come from `package:flutter_lints` via `analysis_options.yaml`.
 ## Releasing
 
 `.github/workflows/android-release.yml` is manual dispatch only. It takes a `tag` input (`vX.Y.Z`) plus an optional pre-release flag, then builds a signed universal APK, attaches it to a new GitHub Release and generates notes from the commit log. The tag drives `--build-name`, and the workflow run number drives `--build-number`, so `pubspec.yaml` never needs bumping by hand.
+
+The app updates itself from the latest full release, so pre-releases reach nobody automatically. It needs the asset name `uthme2-vX.Y.Z.apk` and the `APP_VERSION` define, both set by the workflow. Local builds have no `APP_VERSION` and never offer an update.
 
 Signing reads `android/key.properties` (gitignored), which the workflow writes from four repository secrets: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`. Without that file the release build falls back to debug keys so `flutter run --release` keeps working locally.
 

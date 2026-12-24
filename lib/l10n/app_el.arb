@@ -92,6 +92,12 @@
   "tryAgain": "Δοκιμάστε ξανά",
   "universityMenus": "Μενού εστιατορίων",
   "unweightedAverage": "ΜΗ ΣΤΑΘΜΙΣΜΕΝΟΣ ΜΕΣΟΣ ΟΡΟΣ",
+  "updateAvailable": "Διαθέσιμη ενημέρωση",
+  "updateDismiss": "Όχι τώρα",
+  "updateDownloading": "Λήψη της ενημέρωσης, {percent}%",
+  "updateFailed": "Δεν ήταν δυνατή η λήψη της ενημέρωσης",
+  "updateNow": "Ενημέρωση",
+  "updateVersion": "Έκδοση {version}",
   "usernameLabel": "Όνομα χρήστη UTH",
   "weightedAverage": "ΣΤΑΘΜΙΣΜΕΝΟΣ ΜΕΣΟΣ ΟΡΟΣ",
   "yesterday": "Χθες"

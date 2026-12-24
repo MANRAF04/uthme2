@@ -650,6 +650,42 @@ abstract class AppLocalizations {
   /// **'UNWEIGHTED AVERAGE'**
   String get unweightedAverage;
 
+  /// No description provided for @updateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Update available'**
+  String get updateAvailable;
+
+  /// No description provided for @updateDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get updateDismiss;
+
+  /// No description provided for @updateDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading the update, {percent}%'**
+  String updateDownloading(int percent);
+
+  /// No description provided for @updateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The update could not be downloaded'**
+  String get updateFailed;
+
+  /// No description provided for @updateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get updateNow;
+
+  /// No description provided for @updateVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String updateVersion(Object version);
+
   /// No description provided for @usernameLabel.
   ///
   /// In en, this message translates to:
