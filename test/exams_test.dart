@@ -26,6 +26,7 @@ Map<String, dynamic> _examJson({
   String? endsAt = '2099-01-18T11:00:00+02:00',
   bool needsConfirmation = false,
   bool doubtfulDate = false,
+  bool restricted = false,
   List<int> clashesWith = const [],
 }) => {
   'id': id,
@@ -38,6 +39,7 @@ Map<String, dynamic> _examJson({
   'note': null,
   'needs_confirmation': needsConfirmation,
   'doubtful_date': doubtfulDate,
+  'restricted': restricted,
   'clashes_with': clashesWith,
   'source_url': 'https://example.org/exams.pdf',
 };
@@ -154,6 +156,10 @@ void main() {
             as Map<String, dynamic>;
     final schedule = ExamSchedule.fromJson(json);
 
+    // Recorded before the server sent restricted, so it reads as false.
+    for (final exam in json['data'] as List) {
+      (exam as Map)['restricted'] = false;
+    }
     expect({'status': 'success', ...schedule.toJson()}, json);
     expect(schedule.timetable!.read, isTrue);
     expect(
@@ -202,9 +208,14 @@ void main() {
 
   test('a failure falls back to the saved copy, marked as saved', () async {
     final fresh = await _loadExams(
-      _server(exams: _scheduleJson([_examJson(needsConfirmation: true)])),
+      _server(
+        exams: _scheduleJson([
+          _examJson(needsConfirmation: true, restricted: true),
+        ]),
+      ),
     );
-    expect(fresh!.isStale, isFalse);
+    expect(fresh!.schedule.exams.single.restricted, isTrue);
+    expect(fresh.isStale, isFalse);
 
     final saved = await _loadExams(_server(examsStatus: 500));
     expect(saved!.isStale, isTrue);
@@ -335,6 +346,44 @@ void main() {
 
     expect(find.widgetWithText(ExamFlag, 'Final year only'), findsOneWidget);
     expect(find.text('Second condition'), findsNothing);
+  }, variant: linux);
+
+  final restricted = _examJson(
+    id: 8,
+    title: 'Calculus',
+    startsAt: '2098-01-18T09:00:00+02:00',
+    endsAt: '2098-01-18T11:00:00+02:00',
+    restricted: true,
+  )..['note'] = 'Final year only';
+
+  testWidgets('a restricted exam is listed but is not the next exam', (
+    tester,
+  ) async {
+    await _pumpGrades(
+      tester,
+      _server(exams: _scheduleJson([restricted, _examJson()])),
+    );
+
+    expect(find.textContaining('Next exam'), findsOneWidget);
+    expect(find.text('GIS'), findsOneWidget);
+    expect(find.text('Calculus'), findsNothing);
+    expect(find.text('Final year only'), findsNothing);
+
+    await tester.tap(find.text('GIS'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Calculus'), findsOneWidget);
+    expect(find.text('Final year only'), findsOneWidget);
+  }, variant: linux);
+
+  testWidgets('only a restricted exam left shows no day count', (tester) async {
+    await _pumpGrades(tester, _server(exams: _scheduleJson([restricted])));
+
+    expect(find.text('My Exams'), findsOneWidget);
+    expect(find.text('Calculus'), findsOneWidget);
+    expect(find.text('Final year only'), findsOneWidget);
+    expect(find.textContaining('Next exam'), findsNothing);
+    expect(find.textContaining('days'), findsNothing);
   }, variant: linux);
 
   testWidgets('an unreadable timetable says so and keeps the link', (

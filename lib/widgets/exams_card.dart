@@ -26,8 +26,11 @@ class ExamsCard extends ConsumerWidget {
     final locale = Localizations.localeOf(context).toLanguageTag();
     final now = DateTime.now();
     final exams = snapshot.schedule.listed(now);
-    final next = exams.where((exam) => !exam.isOver(now)).firstOrNull;
-    // Without a next exam, a doubtful one whose printed date has passed.
+    final next = exams
+        .where((exam) => !exam.restricted && !exam.isOver(now))
+        .firstOrNull;
+    // Without a next exam, a restricted one or a doubtful one whose printed
+    // date has passed.
     final shown = next ?? exams.firstOrNull;
     final clashes = countClashes(exams);
     final checked = l10n.examsChecked(

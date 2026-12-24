@@ -36,6 +36,9 @@ class Exam {
   /// otherwise its title, which is not an exact match for the course.
   final bool needsConfirmation;
   final bool doubtfulDate;
+
+  /// An extra exam this student most likely may not sit yet. [note] says why.
+  final bool restricted;
   final List<int> clashesWith;
   final String sourceUrl;
 
@@ -50,6 +53,7 @@ class Exam {
     required this.note,
     required this.needsConfirmation,
     required this.doubtfulDate,
+    required this.restricted,
     required this.clashesWith,
     required this.sourceUrl,
   });
@@ -77,6 +81,7 @@ class Exam {
       // Anything but an explicit false is shown as "please confirm".
       needsConfirmation: doubtfulDate || json['needs_confirmation'] != false,
       doubtfulDate: doubtfulDate,
+      restricted: json['restricted'] == true,
       clashesWith: (json['clashes_with'] as List<dynamic>).cast<int>(),
       sourceUrl: json['source_url'] as String,
     );
@@ -93,6 +98,7 @@ class Exam {
     'note': note,
     'needs_confirmation': needsConfirmation,
     'doubtful_date': doubtfulDate,
+    'restricted': restricted,
     'clashes_with': clashesWith,
     'source_url': sourceUrl,
   };
