@@ -116,6 +116,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         await PushService.unregister(username: username, password: password);
       }
       await CacheService.clearGrades(username);
+      await CacheService.clearExams(username);
     }
     await _storage.delete(key: 'username');
     await _storage.delete(key: 'password');

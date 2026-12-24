@@ -9,8 +9,10 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'l10n/app_localizations.dart';
 import 'l10n/locale_controller.dart';
 import 'providers/average_mode_controller.dart';
+import 'providers/exams_provider.dart';
 import 'providers/grades_provider.dart';
 import 'providers/menu_notifications_controller.dart';
+import 'screens/exams_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/home_shell.dart';
 import 'screens/menu_screen.dart';
@@ -67,8 +69,11 @@ class UthGradesApp extends ConsumerStatefulWidget {
 
 class _UthGradesAppState extends ConsumerState<UthGradesApp> {
   final _navigatorKey = GlobalKey<NavigatorState>();
+  final _messengerKey = GlobalKey<ScaffoldMessengerState>();
   StreamSubscription<void>? _courseGradedSubscription;
   StreamSubscription<void>? _menuOpenedSubscription;
+  StreamSubscription<String?>? _examChangedSubscription;
+  StreamSubscription<void>? _examsOpenedSubscription;
 
   @override
   void initState() {
@@ -79,6 +84,12 @@ class _UthGradesAppState extends ConsumerState<UthGradesApp> {
     _menuOpenedSubscription = PushService.onMenuOpened.listen(
       (_) => _openMenu(),
     );
+    _examChangedSubscription = PushService.onExamChanged.listen(
+      _showExamChange,
+    );
+    _examsOpenedSubscription = PushService.onExamsOpened.listen(
+      (_) => _openExams(),
+    );
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => PushService.handleLaunchMessage(),
     );
@@ -88,6 +99,8 @@ class _UthGradesAppState extends ConsumerState<UthGradesApp> {
   void dispose() {
     _courseGradedSubscription?.cancel();
     _menuOpenedSubscription?.cancel();
+    _examChangedSubscription?.cancel();
+    _examsOpenedSubscription?.cancel();
     super.dispose();
   }
 
@@ -95,6 +108,26 @@ class _UthGradesAppState extends ConsumerState<UthGradesApp> {
     if (ref.exists(gradesProvider)) {
       ref.read(gradesProvider.notifier).refreshGrades();
     }
+  }
+
+  void _showExamChange(String? text) {
+    ref.invalidate(examsProvider);
+    if (text == null) return;
+    _messengerKey.currentState?.showSnackBar(
+      SnackBar(content: Text(text), duration: const Duration(seconds: 10)),
+    );
+  }
+
+  /// Signed out there is no account to load exams for, so nothing opens.
+  Future<void> _openExams() async {
+    const storage = FlutterSecureStorage();
+    final username = (await storage.read(key: 'username'))?.trim();
+    final navigator = _navigatorKey.currentState;
+    if (navigator == null || username == null || username.isEmpty) return;
+
+    ref.invalidate(examsProvider);
+    navigator.popUntil((route) => route.isFirst);
+    navigator.push(MaterialPageRoute(builder: (_) => const ExamsScreen()));
   }
 
   /// Signed in, the shell switches itself to the Menu tab; here we only clear
@@ -121,6 +154,7 @@ class _UthGradesAppState extends ConsumerState<UthGradesApp> {
 
     return MaterialApp(
       navigatorKey: _navigatorKey,
+      scaffoldMessengerKey: _messengerKey,
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,

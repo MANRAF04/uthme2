@@ -8,9 +8,11 @@ import '../models/grade.dart';
 import '../models/grade_stats.dart';
 import '../models/grades_snapshot.dart';
 import '../providers/average_mode_controller.dart';
+import '../providers/exams_provider.dart';
 import '../providers/grades_provider.dart';
 import '../services/widget_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/exams_card.dart';
 import '../widgets/grade_ring.dart';
 import '../widgets/large_title_bar.dart';
 import '../widgets/saved_data_banner.dart';
@@ -25,7 +27,11 @@ class GradesScreen extends ConsumerWidget {
     final gradesAsync = ref.watch(gradesProvider);
     final l10n = AppLocalizations.of(context);
     final refreshing = gradesAsync.value?.isRefreshing ?? false;
-    Future<void> refresh() => ref.read(gradesProvider.notifier).refreshGrades();
+    Future<void> refresh() async {
+      await ref.read(gradesProvider.notifier).refreshGrades();
+      // A course passed in this refresh leaves the exam list.
+      if (context.mounted) ref.invalidate(examsProvider);
+    }
 
     return Scaffold(
       body: CustomScrollView(
@@ -130,6 +136,7 @@ class _GradesContentState extends ConsumerState<_GradesContent> {
             },
           ),
         ),
+        const ExamsCard(),
         for (final semester in semesters)
           _SemesterCard(
             semester: semester,

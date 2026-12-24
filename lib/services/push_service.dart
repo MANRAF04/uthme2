@@ -11,8 +11,9 @@ import 'api_service.dart';
 
 const String _courseGradedType = 'course_graded';
 const String _menuUpcomingType = 'menu_upcoming';
+const String _examChangedType = 'exam_changed';
 
-/// FCM registration and incoming "a course was graded" pushes.
+/// FCM registration and incoming grade, menu and exam pushes.
 ///
 /// The device is addressed by its Firebase Installation ID (FID), delivered
 /// through [FirebaseMessaging.onRegistered] after [FirebaseMessaging.register].
@@ -24,6 +25,8 @@ class PushService {
   static final _api = ApiService();
   static final _courseGraded = StreamController<void>.broadcast();
   static final _menuOpened = StreamController<void>.broadcast();
+  static final _examChanged = StreamController<String?>.broadcast();
+  static final _examsOpened = StreamController<void>.broadcast();
 
   static bool _available = false;
   static bool _pushEnabled = false;
@@ -36,6 +39,13 @@ class PushService {
 
   /// Fires when the user taps a menu_upcoming push.
   static Stream<void> get onMenuOpened => _menuOpened.stream;
+
+  /// Fires with the message text when an exam_changed push arrives while the
+  /// app is open.
+  static Stream<String?> get onExamChanged => _examChanged.stream;
+
+  /// Fires when the user taps an exam_changed push.
+  static Stream<void> get onExamsOpened => _examsOpened.stream;
 
   static Future<void> initialize() async {
     if (kIsWeb) return;
@@ -159,10 +169,14 @@ class PushService {
   }
 
   /// The OS shows nothing while the app is open, so a new grade just refreshes
-  /// the list. A menu push needs no action, the user is already in the app.
+  /// the list. A menu push needs no action, the user is already in the app. An
+  /// exam change is passed on with its text, because missing it costs an exam.
   static void _handleForegroundMessage(RemoteMessage message) {
-    if (message.data['type'] == _courseGradedType) {
-      _courseGraded.add(null);
+    switch (message.data['type']) {
+      case _courseGradedType:
+        _courseGraded.add(null);
+      case _examChangedType:
+        _examChanged.add(message.notification?.body);
     }
   }
 
@@ -172,6 +186,8 @@ class PushService {
         _courseGraded.add(null);
       case _menuUpcomingType:
         _menuOpened.add(null);
+      case _examChangedType:
+        _examsOpened.add(null);
     }
   }
 }

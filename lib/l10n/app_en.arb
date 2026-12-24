@@ -10,6 +10,7 @@
   "change": "Change",
   "checkConnection": "Check your connection and try again.",
   "copied": "Copied",
+  "couldNotLoadExams": "Could not load your exams",
   "couldNotLoadMenu": "Could not load menu: {error}",
   "@couldNotLoadMenu": {
     "placeholders": {
@@ -22,6 +23,7 @@
       "error": {}
     }
   },
+  "couldNotOpenLink": "Could not open the link",
   "couldNotReachPortal": "Couldn't reach the grade portal",
   "diningCard": "Dining card",
   "diningCardActive": "Active",
@@ -35,6 +37,43 @@
   },
   "ectsEarned": "ECTS earned",
   "enterBothCredentials": "Please enter both username and password.",
+  "examClashCount": "{count, plural, one{{count} clash between your exams} other{{count} clashes between your exams}}",
+  "@examClashCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "examClashesWith": "Clashes with {title}",
+  "@examClashesWith": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "examPleaseConfirm": "Please confirm: the title is not an exact match",
+  "examPleaseConfirmDate": "Please confirm: the printed date or time may be wrong",
+  "examPrintedAs": "Printed in the timetable as: {title}",
+  "@examPrintedAs": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "examRoom": "Room: {room}",
+  "@examRoom": {
+    "placeholders": {
+      "room": {}
+    }
+  },
+  "examsChecked": "Timetable last checked {timestamp}",
+  "@examsChecked": {
+    "placeholders": {
+      "timestamp": {}
+    }
+  },
+  "examsFooter": "Only courses you registered for and have not passed are listed. Times are in Athens time. Always check the official announcement.",
+  "examsNotReadable": "An exam timetable is published",
+  "examsNotReadableSubtitle": "We could not read it automatically. Open the official announcement to find your exams.",
   "fetchingGrades": "Fetching your latest grades...",
   "freeMealsUnavailable": "Free meals are not available today",
   "languageLabel": "Language",
@@ -59,8 +98,19 @@
   "logOutConfirmTitle": "Log out?",
   "menuNotifications": "Meal notifications",
   "menuNotificationsSubtitle": "Main courses of your preferred restaurant, 2 hours before lunch and dinner.",
+  "myExams": "My Exams",
   "myGrades": "My Grades",
+  "nextExam": "{days, plural, =0{Next exam, today} =1{Next exam, tomorrow} other{Next exam, in {days} days}}",
+  "@nextExam": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "noDiningCard": "No dining card",
+  "noExamTimetable": "No exam timetable yet",
+  "noExamTimetableSubtitle": "Your department has not published one yet, or we do not follow your department.",
   "noGradesYet": "No grades yet",
   "noGradesYetSubtitle": "They'll show up here once your professors post them.",
   "noMenuForDay": "No menu for this day",
@@ -75,6 +125,10 @@
       "error": {}
     }
   },
+  "noUpcomingExams": "No upcoming exams found",
+  "noUpcomingExamsSubtitle": "We found no upcoming exam for the courses you registered for and have not passed. Check the official announcement to be sure.",
+  "openOfficialAnnouncement": "Open the official announcement",
+  "openOfficialDocument": "Open the official document",
   "orSeparator": "or",
   "passed": "passed",
   "password": "Password",
@@ -101,6 +155,7 @@
   },
   "servingNow": "Serving now",
   "settings": "Settings",
+  "showingSavedExams": "Showing saved exams",
   "showingSavedGrades": "Showing saved grades",
   "showingSavedMenu": "Showing the saved menu",
   "studentId": "Student ID",

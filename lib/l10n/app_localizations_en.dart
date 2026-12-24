@@ -39,6 +39,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get copied => 'Copied';
 
   @override
+  String get couldNotLoadExams => 'Could not load your exams';
+
+  @override
   String couldNotLoadMenu(Object error) {
     return 'Could not load menu: $error';
   }
@@ -47,6 +50,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String couldNotLoadRestaurants(Object error) {
     return 'Could not load restaurants: $error';
   }
+
+  @override
+  String get couldNotOpenLink => 'Could not open the link';
 
   @override
   String get couldNotReachPortal => 'Couldn\'t reach the grade portal';
@@ -70,6 +76,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get enterBothCredentials => 'Please enter both username and password.';
+
+  @override
+  String examClashCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clashes between your exams',
+      one: '$count clash between your exams',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String examClashesWith(Object title) {
+    return 'Clashes with $title';
+  }
+
+  @override
+  String get examPleaseConfirm =>
+      'Please confirm: the title is not an exact match';
+
+  @override
+  String get examPleaseConfirmDate =>
+      'Please confirm: the printed date or time may be wrong';
+
+  @override
+  String examPrintedAs(Object title) {
+    return 'Printed in the timetable as: $title';
+  }
+
+  @override
+  String examRoom(Object room) {
+    return 'Room: $room';
+  }
+
+  @override
+  String examsChecked(Object timestamp) {
+    return 'Timetable last checked $timestamp';
+  }
+
+  @override
+  String get examsFooter =>
+      'Only courses you registered for and have not passed are listed. Times are in Athens time. Always check the official announcement.';
+
+  @override
+  String get examsNotReadable => 'An exam timetable is published';
+
+  @override
+  String get examsNotReadableSubtitle =>
+      'We could not read it automatically. Open the official announcement to find your exams.';
 
   @override
   String get fetchingGrades => 'Fetching your latest grades...';
@@ -121,10 +177,32 @@ class AppLocalizationsEn extends AppLocalizations {
       'Main courses of your preferred restaurant, 2 hours before lunch and dinner.';
 
   @override
+  String get myExams => 'My Exams';
+
+  @override
   String get myGrades => 'My Grades';
 
   @override
+  String nextExam(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Next exam, in $days days',
+      one: 'Next exam, tomorrow',
+      zero: 'Next exam, today',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get noDiningCard => 'No dining card';
+
+  @override
+  String get noExamTimetable => 'No exam timetable yet';
+
+  @override
+  String get noExamTimetableSubtitle =>
+      'Your department has not published one yet, or we do not follow your department.';
 
   @override
   String get noGradesYet => 'No grades yet';
@@ -157,6 +235,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String notificationsSyncFailed(Object error) {
     return 'Could not update notifications: $error';
   }
+
+  @override
+  String get noUpcomingExams => 'No upcoming exams found';
+
+  @override
+  String get noUpcomingExamsSubtitle =>
+      'We found no upcoming exam for the courses you registered for and have not passed. Check the official announcement to be sure.';
+
+  @override
+  String get openOfficialAnnouncement => 'Open the official announcement';
+
+  @override
+  String get openOfficialDocument => 'Open the official document';
 
   @override
   String get orSeparator => 'or';
@@ -203,6 +294,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settings => 'Settings';
+
+  @override
+  String get showingSavedExams => 'Showing saved exams';
 
   @override
   String get showingSavedGrades => 'Showing saved grades';

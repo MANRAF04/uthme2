@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import '../models/exam.dart';
 import '../models/grade.dart';
 import '../models/restaurant.dart';
 import '../models/restaurant_menu.dart';
@@ -125,6 +126,29 @@ class ApiService {
         _extractErrorMessage(response.body, fallback: 'Failed to save preferred restaurant.'),
       );
     }
+  }
+
+  Future<ExamSchedule> fetchExams({
+    required String username,
+    required String password,
+  }) async {
+    final response = await _timed(
+      http.post(
+        Uri.parse('$baseUrl/exams'),
+        headers: {"Content-Type": "application/json"},
+        body: jsonEncode({'username': username, 'password': password}),
+      ),
+    );
+
+    if (response.statusCode != 200) {
+      throw Exception(
+        _extractErrorMessage(response.body, fallback: 'Failed to fetch exams.'),
+      );
+    }
+
+    return ExamSchedule.fromJson(
+      jsonDecode(response.body) as Map<String, dynamic>,
+    );
   }
 
   /// Returns the server's menu_notifications_enabled flag for this account.
